@@ -1383,6 +1383,8 @@ interface Rendered {
   height: number
   /** Compress only: the quality found and the same spot before and after. */
   quality?: number
+  sourceWidth?: number
+  sourceHeight?: number
   before?: ImageBitmap
   after?: ImageBitmap
 }
@@ -1601,7 +1603,11 @@ $('#compress-run').onclick = () => {
       drawBitmap($<HTMLCanvasElement>('#compress-before'), result.before!)
       drawBitmap($<HTMLCanvasElement>('#compress-after'), result.after!)
       $('#compress-split').dispatchEvent(new Event('input'))
-      $('#compress-status').textContent = `Fits into ${formatBytes(target)}.`
+      $('#compress-status').textContent =
+        result.sourceWidth !== result.width ||
+        result.sourceHeight !== result.height
+          ? `Reduced resolution from ${result.sourceWidth!.toLocaleString('en-US')} × ${result.sourceHeight!.toLocaleString('en-US')} to ${result.width.toLocaleString('en-US')} × ${result.height.toLocaleString('en-US')} px to fit within ${formatBytes(target)}.`
+          : `Fits into ${formatBytes(target)}. Resolution unchanged.`
       $('#compress-result').hidden = false
     },
     (error: Error) => {

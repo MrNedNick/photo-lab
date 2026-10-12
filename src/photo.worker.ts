@@ -114,6 +114,7 @@ worker.onmessage = async ({ data }) => {
       const type = data.format || 'image/jpeg'
       if (kind === 'compress') {
         const target = data.target!
+        const sourceSize = size
         const encode = (quality: number) =>
           canvas!.convertToBlob({ type, quality })
         let fit = null
@@ -155,6 +156,8 @@ worker.onmessage = async ({ data }) => {
             kind,
             blob: fit.blob,
             quality: fit.quality,
+            sourceWidth: sourceSize.width,
+            sourceHeight: sourceSize.height,
             before,
             after,
             ...size,

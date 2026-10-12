@@ -2,14 +2,14 @@
 
 Remove the background, compress, resize, convert. No sign-up, nothing uploaded.
 
-| I want to…                                                                        | Opens straight into                                                              |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [Remove the background](https://mrnednick.github.io/photo-lab/remove-background/) | a cut-out for people or objects — transparent, a colour or a soft blur behind it |
-| [Compress a photo](https://mrnednick.github.io/photo-lab/compress/)               | the best quality that fits 100 KB, 500 KB, 1 MB or your own size                 |
-| [Resize a photo](https://mrnednick.github.io/photo-lab/resize/)                   | 1080 px for social media, 2048 px, a percentage or an exact width                |
-| [Convert a photo](https://mrnednick.github.io/photo-lab/convert/)                 | iPhone HEIC, PNG, WebP or AVIF to JPEG, PNG or WebP                              |
-| [Crop a photo](https://mrnednick.github.io/photo-lab/crop/)                       | Instagram 1:1 and 4:5, Stories 9:16, YouTube 16:9, A4 — and a straight horizon   |
-| [Blur faces and plates](https://mrnednick.github.io/photo-lab/blur/)              | blur or pixels over anything that should not be shared                           |
+| I want to…                                                                        | Opens straight into                                                                |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Remove the background](https://mrnednick.github.io/photo-lab/remove-background/) | a cut-out for people or objects — transparent, a colour or a soft blur behind it   |
+| [Compress a photo](https://mrnednick.github.io/photo-lab/compress/)               | the best quality that fits your target, with a clear note if resolution is reduced |
+| [Resize a photo](https://mrnednick.github.io/photo-lab/resize/)                   | 1080 px for social media, 2048 px, a percentage or an exact width                  |
+| [Convert a photo](https://mrnednick.github.io/photo-lab/convert/)                 | iPhone HEIC, PNG, WebP or AVIF to JPEG, PNG or WebP                                |
+| [Crop a photo](https://mrnednick.github.io/photo-lab/crop/)                       | Instagram 1:1 and 4:5, Stories 9:16, YouTube 16:9, A4 — and a straight horizon     |
+| [Blur faces and plates](https://mrnednick.github.io/photo-lab/blur/)              | blur or pixels over anything that should not be shared                             |
 
 Up to 50 photos at once: pick or drop them together to resize, convert and compress them into one ZIP.
 

@@ -421,16 +421,23 @@ test.describe('tools', () => {
     await expect(page.locator('#cutout-soft')).toHaveValue('100')
   })
 
-  test('Compress: a 5 MB photo fits into 500 KB, and into 100 KB by getting smaller', async ({
+  test('Compress: downloaded resolution matches the explanation at every target size', async ({
     page,
   }) => {
     await openFile(page, 'noisy-12mp.jpg')
     await page.getByRole('tab', { name: 'Compress' }).click()
     for (const [label, limit] of [
+      ['2 MB', 2 * 1024 * 1024],
       ['500 KB', 500 * 1024],
       ['100 KB', 100 * 1024],
+      ['10 KB', 10 * 1024],
     ] as const) {
-      await page.getByRole('button', { name: label, exact: true }).click()
+      if (label === '10 KB') {
+        await page.getByRole('button', { name: 'Custom', exact: true }).click()
+        await page.getByLabel('Size in KB', { exact: true }).fill('10')
+      } else {
+        await page.getByRole('button', { name: label, exact: true }).click()
+      }
       await page.getByRole('button', { name: 'Compress', exact: true }).click()
       await expect(page.locator('#compress-result')).toBeVisible({
         timeout: 120000,
@@ -451,6 +458,20 @@ test.describe('tools', () => {
       expect(bytes.length).toBeGreaterThan(limit * 0.5)
       const file = await stats(page, bytes, 'image/jpeg')
       expect(file.width / file.height).toBeCloseTo(4 / 3, 1)
+      if (label === '10 KB') expect(file.width).toBeLessThan(4000)
+      if (label === '2 MB') expect(file.width).toBe(4000)
+      const targetLabel = label === '2 MB' ? '2.0 MB' : label
+      if (file.width < 4000 || file.height < 3000) {
+        await expect(page.locator('#compress-status')).toHaveText(
+          `Reduced resolution from 4,000 × 3,000 to ${file.width.toLocaleString('en-US')} × ${file.height.toLocaleString('en-US')} px to fit within ${targetLabel}.`,
+        )
+      } else {
+        expect(file.width).toBe(4000)
+        expect(file.height).toBe(3000)
+        await expect(page.locator('#compress-status')).toHaveText(
+          `Fits into ${targetLabel}. Resolution unchanged.`,
+        )
+      }
     }
   })
 
