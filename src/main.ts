@@ -763,6 +763,15 @@ function sourceRatio(ratio: number) {
   if (!ratio) return 0
   return edit.rotation % 180 ? 1 / ratio : ratio
 }
+const presetButtons = $$<HTMLButtonElement>('[data-ratio]')
+function setCropRatio(ratio: number) {
+  cropRatio = ratio
+  for (const button of presetButtons)
+    button.setAttribute(
+      'aria-pressed',
+      String(+button.dataset.ratio! === ratio),
+    )
+}
 function beginCrop() {
   if (!photo || cropActive) return
   cropActive = true
@@ -776,16 +785,15 @@ function beginCrop() {
 function endCrop() {
   if (!cropActive) return
   cropActive = false
+  setCropRatio(0)
   $('#crop-overlay').hidden = true
   $('#crop-actions').hidden = true
   render()
 }
-for (const button of $$<HTMLButtonElement>('[data-ratio]'))
+for (const button of presetButtons)
   button.onclick = () => {
-    cropRatio = +button.dataset.ratio!
-    for (const b of $$('[data-ratio]'))
-      b.setAttribute('aria-pressed', String(b === button))
     beginCrop()
+    setCropRatio(+button.dataset.ratio!)
     const ratio = sourceRatio(cropRatio)
     if (ratio) draftCrop = cropToAspect(width, height, ratio)
     drawCrop()

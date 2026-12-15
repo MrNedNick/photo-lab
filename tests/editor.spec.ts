@@ -94,6 +94,37 @@ test('open, crop, adjust, undo, persist, export and stay private', async ({
   expect(external).toEqual([])
 })
 
+test('cancelled crop releases the aspect ratio when Crop is reopened', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Try a sample image' }).click()
+  await expect(page.locator('#dimensions')).toHaveText('2,400 × 1,600 px')
+
+  const cropTab = page.getByRole('tab', { name: 'Crop' })
+  const square = page.getByRole('button', { name: /^1:1/ })
+  const free = page.getByRole('button', { name: /^Free/ })
+  await cropTab.click()
+  await square.click()
+  await expect(square).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+
+  await cropTab.click()
+  await expect(free).toHaveAttribute('aria-pressed', 'true')
+  const frame = page.locator('#crop-box')
+  const box = (await frame.boundingBox())!
+  const corner = (await frame.locator('[data-corner="se"]').boundingBox())!
+  const x = corner.x + corner.width / 2
+  const y = corner.y + corner.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - box.width / 4, y - box.height / 4)
+  await page.mouse.up()
+  await page.getByRole('button', { name: 'Apply crop' }).click()
+  await expect(page.locator('#dimensions')).toHaveText('1,800 × 1,200 px')
+})
+
 test('invalid photo reports an error and a valid photo recovers', async ({
   page,
 }) => {
